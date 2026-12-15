@@ -1,34 +1,10 @@
 import React, { useState, useMemo, useEffect, useCallback, useTransition } from "react";
 import { useDebounce } from "../../hooks/useDebounce";
-import {
-   Table,
-   TableBody,
-   TableCaption,
-   TableCell,
-   TableFooter,
-   TableHead,
-   TableHeader,
-   TableRow,
-} from "@/components/ui/table";
+import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import {
-   DropdownMenu,
-   DropdownMenuContent,
-   DropdownMenuItem,
-   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import {
-   MoreHorizontalIcon,
-   SearchIcon,
-   FilterIcon,
-   XIcon,
-   Loader2,
-   CalendarDays,
-   Calendar,
-   ChevronDown,
-   ChevronRight,
-} from "lucide-react";
+import { MoreHorizontalIcon, SearchIcon, FilterIcon, XIcon, Loader2, CalendarDays, Calendar, ChevronDown, ChevronRight } from "lucide-react";
 import ISelect from "./Select";
 import IInput from "./Input";
 import Pagination from "./Pagination";
@@ -155,10 +131,7 @@ const DataTable = ({
       });
    }, [debouncedSearchTerm, activeFilters, debouncedDateRange, onParamsChange]);
 
-   const paginateTableData = useCallback(
-      (data) => data.slice((currentPage - 1) * pageSizeState, currentPage * pageSizeState),
-      [currentPage, pageSizeState],
-   );
+   const paginateTableData = useCallback((data) => data.slice((currentPage - 1) * pageSizeState, currentPage * pageSizeState), [currentPage, pageSizeState]);
 
    const { paginationData, isQueryLoading, tableData } = useMemo(() => {
       return {
@@ -223,24 +196,24 @@ const DataTable = ({
       [getNestedValue],
    );
 
-   const calculateFooterValue = useCallback((column) => {
-      if (column.footerRender) {
-         return column.footerRender(tableData);
-      }
+   const calculateFooterValue = useCallback(
+      (column) => {
+         if (column.footerRender) {
+            return column.footerRender(tableData);
+         }
 
-      if (column.sum) {
-         const sum = tableData.reduce((acc, item) => {
-            const value =
-               typeof getNestedValue(item, column.key) === "number"
-                  ? getNestedValue(item, column.key)
-                  : parseFloat(getNestedValue(item, column.key)) || 0;
-            return acc + value;
-         }, 0);
-         return column.formatSum ? column.formatSum(sum) : sum;
-      }
+         if (column.sum) {
+            const sum = tableData.reduce((acc, item) => {
+               const value = typeof getNestedValue(item, column.key) === "number" ? getNestedValue(item, column.key) : parseFloat(getNestedValue(item, column.key)) || 0;
+               return acc + value;
+            }, 0);
+            return column.formatSum ? column.formatSum(sum) : sum;
+         }
 
-      return column.footerValue || "";
-   }, [getNestedValue, tableData]);
+         return column.footerValue || "";
+      },
+      [getNestedValue, tableData],
+   );
 
    const handleFilterChange = useCallback((filterKey, value) => {
       startTransition(() => {
@@ -258,11 +231,7 @@ const DataTable = ({
    }, []);
 
    const hasActiveFilters = useMemo(
-      () =>
-         Object.values(activeFilters).some((value) => value && value !== "all") ||
-         searchTerm ||
-         dateRange?.from ||
-         dateRange?.to,
+      () => Object.values(activeFilters).some((value) => value && value !== "all") || searchTerm || dateRange?.from || dateRange?.to,
       [activeFilters, searchTerm, dateRange],
    );
 
@@ -299,11 +268,7 @@ const DataTable = ({
                         toggleRowExpansion(item.id);
                      }}
                   >
-                     {expandedRows.includes(item.id) ? (
-                        <ChevronDown className='h-4 w-4' />
-                     ) : (
-                        <ChevronRight className='h-4 w-4' />
-                     )}
+                     {expandedRows.includes(item.id) ? <ChevronDown className='h-4 w-4' /> : <ChevronRight className='h-4 w-4' />}
                   </Button>
                ),
             },
@@ -319,16 +284,8 @@ const DataTable = ({
                title: "",
                width: "50px",
                cellClassName: "text-center",
-               headerRender: () => (
-                  <Checkbox checked={isAllSelected} onCheckedChange={handleSelectAll} aria-label='Select all rows' />
-               ),
-               render: (_, item) => (
-                  <Checkbox
-                     checked={selectedRows.includes(item.id)}
-                     onCheckedChange={(checked) => handleSelectRow(item.id, checked)}
-                     aria-label={`Select row ${item.id}`}
-                  />
-               ),
+               headerRender: () => <Checkbox checked={isAllSelected} onCheckedChange={handleSelectAll} aria-label='Select all rows' />,
+               render: (_, item) => <Checkbox checked={selectedRows.includes(item.id)} onCheckedChange={(checked) => handleSelectRow(item.id, checked)} aria-label={`Select row ${item.id}`} />,
             },
             ...cols,
          ];
@@ -386,19 +343,7 @@ const DataTable = ({
             ),
          },
       ];
-   }, [
-      columns,
-      actions,
-      expandable,
-      expandedRows,
-      toggleRowExpansion,
-      selectable,
-      isAllSelected,
-      handleSelectAll,
-      selectedRows,
-      handleSelectRow,
-      userRole,
-   ]);
+   }, [columns, actions, expandable, expandedRows, toggleRowExpansion, selectable, isAllSelected, handleSelectAll, selectedRows, handleSelectRow, userRole]);
 
    return (
       <div className={cn("w-full", wrapperClassName)}>
@@ -436,12 +381,7 @@ const DataTable = ({
                      {filterable && filters.length > 0 && (
                         <div className='flex flex-wrap items-center gap-2'>
                            {hasActiveFilters && (
-                              <Button
-                                 variant='ghost'
-                                 size='sm'
-                                 onClick={clearFilters}
-                                 className='h-6 px-2 text-xs text-destructive hover:bg-transparent hover:text-destructive/60'
-                              >
+                              <Button variant='ghost' size='sm' onClick={clearFilters} className='h-6 px-2 text-xs text-destructive hover:bg-transparent hover:text-destructive/60'>
                                  <XIcon className='size-4' />
                                  <span className='hidden sm:inline'>Clear Filters</span>
                               </Button>
@@ -479,9 +419,7 @@ const DataTable = ({
                                        label={filter.label}
                                        checked={activeFilters[filter.key] || false}
                                        labelClassName='w-max mr-2'
-                                       onCheckedChange={(checked) =>
-                                          handleFilterChange(filter.key, checked ? true : false)
-                                       }
+                                       onCheckedChange={(checked) => handleFilterChange(filter.key, checked ? true : false)}
                                     />
                                  );
                               }
@@ -499,9 +437,7 @@ const DataTable = ({
                                     contentClassName='bg-white'
                                     variant='destructive'
                                     triggerClassName={`text-sm bg-white text-black [&>svg]:!text-black hover:bg-primary/10 ${
-                                       activeFilters[filter.key] && activeFilters[filter.key] !== "all"
-                                          ? "font-semibold"
-                                          : ""
+                                       activeFilters[filter.key] && activeFilters[filter.key] !== "all" ? "font-semibold" : ""
                                     }`}
                                  />
                               );
@@ -520,13 +456,7 @@ const DataTable = ({
                                  }
 
                                  return (
-                                    <IButton
-                                       key={index}
-                                       variant={button.variant ?? "default"}
-                                       onClick={button.onClick}
-                                       className={cn(button.className, "text-xs sm:text-sm")}
-                                       icon={button.icon}
-                                    >
+                                    <IButton key={index} variant={button.variant ?? "default"} onClick={button.onClick} className={cn(button.className, "text-xs sm:text-sm")} icon={button.icon}>
                                        {button.label}
                                     </IButton>
                                  );
@@ -540,117 +470,91 @@ const DataTable = ({
 
          {/* Table */}
          <div className='relative w-full'>
-         {isQueryLoading && (
-            <div
-               role='progressbar'
-               aria-label='Loading records'
-               className='pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] overflow-hidden rounded-t-lg bg-emphasis/25'
-            >
-               <div className='table-progress-bar h-full w-2/5 rounded-full bg-emphasis' />
-            </div>
-         )}
-         <div className={cn("overflow-hidden w-full border rounded-lg", tableWrapperClassName)}>
-            <Table className={cn(tableClassName, "w-full")} aria-busy={isQueryLoading || undefined} {...props}>
-               {caption && <TableCaption>{caption}</TableCaption>}
+            {isQueryLoading && (
+               <div role='progressbar' aria-label='Loading records' className='pointer-events-none absolute inset-x-0 top-0 z-10 h-[3px] overflow-hidden rounded-t-lg bg-emphasis/25'>
+                  <div className='table-progress-bar h-full w-2/5 rounded-full bg-primary' />
+               </div>
+            )}
+            <div className={cn("overflow-hidden w-full border border-gray-300 rounded-lg bg-white", tableWrapperClassName)}>
+               <Table className={cn(tableClassName, "w-full")} aria-busy={isQueryLoading || undefined} {...props}>
+                  {caption && <TableCaption>{caption}</TableCaption>}
 
-               <TableHeader>
-                  <TableRow>
-                     {columnsWithActions.map((column, index) => (
-                        <TableHead
-                           key={column.key || column.title}
-                           className={cn(
-                              column.headerClassName,
-                              "bg-primary text-white px-4",
-                              !actions.length && index === columnsWithActions.length - 1 && "text-end",
-                           )}
-                           style={{ width: column.width }}
-                        >
-                           {column.headerRender ? column.headerRender() : column.title}
-                        </TableHead>
-                     ))}
-                  </TableRow>
-               </TableHeader>
-
-               <TableBody
-                  className={cn(
-                     "transition-opacity duration-150",
-                     (isPending || (isQueryLoading && tableData?.length > 0)) && "opacity-55",
-                  )}
-               >
-                  {isQueryLoading && !tableData?.length ? (
-                     <TableRow className='hover:bg-transparent'>
-                        <TableCell colSpan={columnsWithActions.length} className='py-10 text-center text-sm text-muted-foreground'>
-                           Loading records…
-                        </TableCell>
+                  <TableHeader>
+                     <TableRow>
+                        {columnsWithActions.map((column, index) => (
+                           <TableHead
+                              key={column.key || column.title}
+                              className={cn(column.headerClassName, "bg-gray-100 text-black font-semibold px-4", !actions.length && index === columnsWithActions.length - 1 && "text-end")}
+                              style={{ width: column.width }}
+                           >
+                              {column.headerRender ? column.headerRender() : column.title}
+                           </TableHead>
+                        ))}
                      </TableRow>
-                  ) : tableData?.length > 0 ? (
-                     tableData?.map((item, index) => (
-                        <React.Fragment key={`${Date.now()}-${index}`}>
-                           <TableRow onClick={() => onRowClick?.(item)} className={onRowClick && "cursor-pointer"}>
-                              {columnsWithActions.map((column, index) => (
-                                 <TableCell
-                                    key={column.key || column.title}
-                                    className={cn(
-                                       column.cellClassName,
-                                       // Clip anything wider than the cell so long text never runs into the next column
-                                       "py-3 max-w-40 overflow-hidden",
-                                       !actions.length && index === columnsWithActions.length - 1 && "text-end",
-                                    )}
-                                 >
-                                    {renderCellValue(item, column)}
-                                 </TableCell>
-                              ))}
-                           </TableRow>
-                           {expandable && expandedRows.includes(item.id) && (
-                              <TableRow className={cn("bg-muted/30", expandedRowClassName)}>
-                                 <TableCell colSpan={columnsWithActions.length} className='p-4'>
-                                    {renderExpandedRow?.(item)}
-                                 </TableCell>
+                  </TableHeader>
+
+                  <TableBody className={cn("transition-opacity duration-150", (isPending || (isQueryLoading && tableData?.length > 0)) && "opacity-55")}>
+                     {isQueryLoading && !tableData?.length ? (
+                        <TableRow className='hover:bg-transparent'>
+                           <TableCell colSpan={columnsWithActions.length} className='py-10 text-center text-sm text-muted-foreground'>
+                              Loading records…
+                           </TableCell>
+                        </TableRow>
+                     ) : tableData?.length > 0 ? (
+                        tableData?.map((item, index) => (
+                           <React.Fragment key={`${Date.now()}-${index}`}>
+                              <TableRow onClick={() => onRowClick?.(item)} className={onRowClick && "cursor-pointer"}>
+                                 {columnsWithActions.map((column, index) => (
+                                    <TableCell
+                                       key={column.key || column.title}
+                                       className={cn(
+                                          column.cellClassName,
+                                          // Clip anything wider than the cell so long text never runs into the next column
+                                          "py-2 max-w-40 overflow-hidden",
+                                          !actions.length && index === columnsWithActions.length - 1 && "text-end",
+                                       )}
+                                    >
+                                       {renderCellValue(item, column)}
+                                    </TableCell>
+                                 ))}
                               </TableRow>
-                           )}
-                        </React.Fragment>
-                     ))
-                  ) : (
-                     <TableRow>
-                        <TableCell
-                           colSpan={columnsWithActions.length}
-                           className='text-center py-8 text-muted-foreground'
-                        >
-                           {hasActiveFilters ? "No results found with current filters" : emptyMessage}
-                        </TableCell>
-                     </TableRow>
+                              {expandable && expandedRows.includes(item.id) && (
+                                 <TableRow className={cn("bg-muted/30", expandedRowClassName)}>
+                                    <TableCell colSpan={columnsWithActions.length} className='p-4'>
+                                       {renderExpandedRow?.(item)}
+                                    </TableCell>
+                                 </TableRow>
+                              )}
+                           </React.Fragment>
+                        ))
+                     ) : (
+                        <TableRow>
+                           <TableCell colSpan={columnsWithActions.length} className='text-center py-8 text-muted-foreground'>
+                              {hasActiveFilters ? "No results found with current filters" : emptyMessage}
+                           </TableCell>
+                        </TableRow>
+                     )}
+                  </TableBody>
+
+                  {(footer || columns.some((col) => col.sum || col.footerValue || col.footerRender)) && (
+                     <TableFooter>
+                        <TableRow>
+                           {columnsWithActions.map((column, index) => {
+                              const columnsHasFooter = columns.some((col) => col.sum || col.footerValue || col.footerRender);
+
+                              if (!columnsHasFooter && index > 0) return null;
+
+                              return (
+                                 <TableCell key={column.key || column.title} className={cn(column.footerClassName)} colSpan={footer && index === 0 ? columnsWithActions.length : undefined}>
+                                    {!columnsHasFooter ? footer : footer && index === columns.length - 1 ? footer.value : calculateFooterValue(column)}
+                                 </TableCell>
+                              );
+                           })}
+                        </TableRow>
+                     </TableFooter>
                   )}
-               </TableBody>
-
-               {(footer || columns.some((col) => col.sum || col.footerValue || col.footerRender)) && (
-                  <TableFooter>
-                     <TableRow>
-                        {columnsWithActions.map((column, index) => {
-                           const columnsHasFooter = columns.some(
-                              (col) => col.sum || col.footerValue || col.footerRender,
-                           );
-
-                           if (!columnsHasFooter && index > 0) return null;
-
-                           return (
-                              <TableCell
-                                 key={column.key || column.title}
-                                 className={cn(column.footerClassName)}
-                                 colSpan={footer && index === 0 ? columnsWithActions.length : undefined}
-                              >
-                                 {!columnsHasFooter
-                                    ? footer
-                                    : footer && index === columns.length - 1
-                                      ? footer.value
-                                      : calculateFooterValue(column)}
-                              </TableCell>
-                           );
-                        })}
-                     </TableRow>
-                  </TableFooter>
-               )}
-            </Table>
-         </div>
+               </Table>
+            </div>
          </div>
 
          {/* Pagination */}

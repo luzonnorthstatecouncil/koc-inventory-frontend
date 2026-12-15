@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { LogOutIcon } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
-import { Sidebar, useSidebar } from "@/components/ui/sidebar";
+import { Sidebar, SidebarRail, useSidebar } from "@/components/ui/sidebar";
 import { useLogout } from "@/hooks/useLogout";
 import { ACCOUNT, NAV_GROUPS, STOCK_APPROVALS } from "@/constants/routes";
 import { ROLE_OPTIONS } from "@/constants/options";
@@ -119,7 +119,7 @@ function NavItem({ item, showBadge, onNavigate, compact }) {
 export function AppSidebar({ user }) {
    const logout = useLogout();
    const { isMobile, setOpenMobile, state } = useSidebar();
-   // Icon-only rail on desktop when the layout collapses the sidebar (the Sales page); the mobile sheet always shows labels
+   // Icon-only rail on desktop when collapsed (by the user, or by default on Sales); the mobile sheet always shows labels
    const compact = !isMobile && state === "collapsed";
    const roleLabel = ROLE_OPTIONS.find((r) => r.value === user?.role)?.label ?? user?.role;
    const displayName = user?.full_name || user?.fullname || user?.username || "";
@@ -250,6 +250,13 @@ export function AppSidebar({ user }) {
                </div>
             </div>
          </nav>
+         {/* Click the sidebar's edge to collapse or expand it (desktop only; mobile uses the sheet) */}
+         {!isMobile && (
+            <SidebarRail
+               title={compact ? "Expand sidebar" : "Collapse sidebar"}
+               aria-label={compact ? "Expand sidebar" : "Collapse sidebar"}
+            />
+         )}
       </Sidebar>
    );
 }

@@ -14,15 +14,78 @@ import { useLocation } from "react-router-dom";
 import Paragraph from "@/components/custom/Paragraph";
 import { cn } from "@/lib/utils";
 import QuickActions from "@/components/custom/QuickActions";
+import { useCallback, useEffect, useState } from "react";
+
+// The user's choice is kept per context: Sales starts as an icon rail (the till needs the width), other pages open.
+const storageKey = (isSales) => (isSales ? "sidebar_open_sales" : "sidebar_open");
+
+function readSidebarPref(isSales) {
+   try {
+      const stored = localStorage.getItem(storageKey(isSales));
+      return stored === null ? !isSales : stored === "true";
+   } catch {
+      return !isSales; // storage blocked (private mode, etc.)
+   }
+}
+
+// Every page mounts its own layout, so remember the sidebar's on-screen state between pages.
+let lastSidebarOpen = null;
+
+/**
+ * Returns [open, setOpen] for the SidebarProvider. A freshly mounted layout starts at the previous page's state
+ * and switches to this page's preference after the first paint, so the sidebar slides instead of jumping.
+ * Toggling (rail, Ctrl/Cmd+B) applies immediately and is saved to localStorage.
+ */
+function useSidebarOpen(isSales) {
+   const [target, setTarget] = useState(() => readSidebarPref(isSales));
+   const [open, setOpen] = useState(() => lastSidebarOpen ?? target);
+
+   useEffect(() => {
+      setTarget(readSidebarPref(isSales));
+   }, [isSales]);
+
+   useEffect(() => {
+      if (open === target) {
+         lastSidebarOpen = open;
+         return;
+      }
+      // Two frames: the first lets the browser paint the starting width, the second starts the transition
+      let second;
+      const first = requestAnimationFrame(() => {
+         second = requestAnimationFrame(() => setOpen(target));
+      });
+      return () => {
+         cancelAnimationFrame(first);
+         cancelAnimationFrame(second);
+      };
+   }, [open, target]);
+
+   const change = useCallback(
+      (value) => {
+         setTarget(value);
+         setOpen(value);
+         lastSidebarOpen = value;
+         try {
+            localStorage.setItem(storageKey(isSales), String(value));
+         } catch {
+            // not persisted; the choice still applies for this visit
+         }
+      },
+      [isSales],
+   );
+
+   return [open, change];
+}
 
 export default function PageLayout({ children, pageTitle, pageDescription, route }) {
    const user = useUser();
    const location = useLocation();
    const isSales = location.pathname?.includes("/sales");
+   const [sidebarOpen, setSidebarOpen] = useSidebarOpen(isSales);
 
    return (
-      // Sales needs the width for the till, so the sidebar shrinks to an icon rail there
-      <SidebarProvider open={!isSales} style={{ "--sidebar-width-icon": "4.25rem" }}>
+      // Collapsible to an icon rail; Sales starts collapsed (see useSidebarOpen)
+      <SidebarProvider open={sidebarOpen} onOpenChange={setSidebarOpen} style={{ "--sidebar-width-icon": "4.25rem" }}>
          {!user?.role ? <AppSidebarSkeleton /> : <AppSidebar user={user} />}
 
          <BaseLayout

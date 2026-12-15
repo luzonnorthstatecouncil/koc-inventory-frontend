@@ -191,7 +191,7 @@ export function ShiftStatus() {
          {shift && (
             <section
                aria-label='Current shift'
-               className='flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-xl bg-neutral-900 px-4 py-3 text-white'
+               className='flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-xl bg-primary px-4 py-3 text-white shadow-[0_6px_16px_-8px_rgb(17_40_102/0.5)]'
             >
                <div className='flex flex-wrap items-center gap-x-8 gap-y-2'>
                   <div className='flex flex-col gap-0.5'>
