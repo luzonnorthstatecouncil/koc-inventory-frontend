@@ -501,7 +501,7 @@ export default function POS() {
                   </div>
                </ScrollArea>
 
-               <div className='border-t border-neutral-200 bg-neutral-100 px-6 pt-4 pb-5'>
+               <div className='border-t border-neutral-200 bg-neutral-50 px-6 pt-4 pb-5'>
                   {/* Sales need an open shift (opening cash); internal deductions don't touch the drawer */}
                   <ShiftGate>
                      {(openShiftForm) => (

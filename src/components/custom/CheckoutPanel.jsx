@@ -257,7 +257,7 @@ export default function CheckoutPanel({
             <div
                role='radiogroup'
                aria-label='Transaction type'
-               className='grid grid-cols-2 gap-1 rounded-lg border border-neutral-200 bg-neutral-200/70 p-1'
+               className='grid grid-cols-2 gap-1 rounded-lg border border-neutral-200 bg-neutral-100 p-1'
             >
                {[
                   { value: false, label: "Sale" },
@@ -326,7 +326,7 @@ export default function CheckoutPanel({
                         </label>
                         <fieldset className='flex flex-col gap-1.5'>
                            <legend className={cn(labelClass, "mb-1.5")}>Payment</legend>
-                           <div className='flex h-11 items-stretch rounded-lg border border-neutral-200 bg-neutral-200/70 p-1'>
+                           <div className='flex h-11 items-stretch rounded-lg border border-neutral-200 bg-neutral-100 p-1'>
                               {PAYMENT_METHOD_OPTIONS.map((opt) => {
                                  const Icon = opt.icon;
                                  const selected = paymentMethod === opt.value;

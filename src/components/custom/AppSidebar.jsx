@@ -167,7 +167,7 @@ export function AppSidebar({ user }) {
                />
             </div>
 
-            <ScrollArea className='-mx-3 min-h-0 flex-1' thumbClassName='translate-x-0 bg-white/25'>
+            <ScrollArea className='-mx-3 min-h-0 flex-1' thumbClassName='hidden'>
                <div className='flex flex-col gap-0.5 px-3'>
                   {NAV_GROUPS.map((group, groupIndex) => {
                      const items = group.items.filter((item) => !item.roles || item.roles.includes(user?.role));
