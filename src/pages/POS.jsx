@@ -473,31 +473,33 @@ export default function POS() {
                   </button>
                </div>
 
-               <div className='min-h-32 flex-1 overflow-y-auto px-6 [scrollbar-color:var(--color-neutral-300)_transparent] [scrollbar-width:thin]'>
-                  {cart.length ? (
-                     <ul>
-                        {cart.map((item) => (
-                           <CartItem
-                              key={`${item.isKit ? "kit" : "variant"}-${item.id}`}
-                              item={item}
-                              disabled={isSubmitting}
-                           />
-                        ))}
-                     </ul>
-                  ) : (
-                     !completed && (
-                        <div className='flex flex-col items-center py-12 text-center'>
-                           <span className='mb-3 flex size-11 items-center justify-center rounded-full bg-neutral-100 text-neutral-400'>
-                              <ShoppingBasket className='size-5' />
-                           </span>
-                           <p className='text-sm lg:text-base font-semibold text-foreground'>No items yet</p>
-                           <p className='mt-1 text-sm text-neutral-600'>
-                              Tap an item, or type its SKU and press Enter.
-                           </p>
-                        </div>
-                     )
-                  )}
-               </div>
+               <ScrollArea className='min-h-32 flex-1' thumbClassName='translate-x-0'>
+                  <div className='px-6'>
+                     {cart.length ? (
+                        <ul>
+                           {cart.map((item) => (
+                              <CartItem
+                                 key={`${item.isKit ? "kit" : "variant"}-${item.id}`}
+                                 item={item}
+                                 disabled={isSubmitting}
+                              />
+                           ))}
+                        </ul>
+                     ) : (
+                        !completed && (
+                           <div className='flex flex-col items-center py-12 text-center'>
+                              <span className='mb-3 flex size-11 items-center justify-center rounded-full bg-neutral-100 text-neutral-400'>
+                                 <ShoppingBasket className='size-5' />
+                              </span>
+                              <p className='text-sm lg:text-base font-semibold text-foreground'>No items yet</p>
+                              <p className='mt-1 text-sm text-neutral-600'>
+                                 Tap an item, or type its SKU and press Enter.
+                              </p>
+                           </div>
+                        )
+                     )}
+                  </div>
+               </ScrollArea>
 
                <div className='border-t border-neutral-200 bg-neutral-50/70 px-6 pt-4 pb-5'>
                   {/* Sales need an open shift (opening cash); internal deductions don't touch the drawer */}

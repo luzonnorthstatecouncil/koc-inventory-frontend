@@ -5,6 +5,7 @@ import { useGetSalesReportQuery } from "@/features/api/order";
 import { priceParser } from "@/helpers/parser";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const today = () => format(new Date(), "yyyy-MM-dd");
 const dateField =
@@ -28,7 +29,7 @@ function Table({ title, columns, rows, empty = "Nothing in this period" }) {
          {rows.length === 0 ? (
             <p className='px-4 py-6 text-sm text-neutral-500 text-center'>{empty}</p>
          ) : (
-            <div className='overflow-x-auto'>
+            <ScrollArea orientation='horizontal'>
                <table className='w-full text-sm'>
                   <thead>
                      <tr className='border-b border-neutral-100 text-xs text-neutral-500'>
@@ -51,7 +52,7 @@ function Table({ title, columns, rows, empty = "Nothing in this period" }) {
                      ))}
                   </tbody>
                </table>
-            </div>
+            </ScrollArea>
          )}
       </section>
    );

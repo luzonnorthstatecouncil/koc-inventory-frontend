@@ -1,4 +1,5 @@
 import React from "react";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { AlertTriangle } from "lucide-react";
 import Title from "./Title";
 import Paragraph from "./Paragraph";
@@ -52,9 +53,11 @@ class ErrorBoundary extends React.Component {
                         {this.state.errorInfo && (
                            <details className='mt-2'>
                               <summary className='text-xs cursor-pointer text-muted-foreground'>Stack trace</summary>
-                              <pre className='text-xs mt-2 overflow-auto max-h-40 text-muted-foreground'>
-                                 {this.state.errorInfo.componentStack}
-                              </pre>
+                              <ScrollArea orientation='both' className='mt-2 max-h-40'>
+                                 <pre className='text-xs text-muted-foreground'>
+                                    {this.state.errorInfo.componentStack}
+                                 </pre>
+                              </ScrollArea>
                            </details>
                         )}
                      </div>

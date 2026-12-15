@@ -1,6 +1,7 @@
 import { Info, Layers, Plus } from "lucide-react";
 import { priceParser } from "@/helpers/parser";
 import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import IPopover from "@/components/custom/Popover";
 
 /** "Laptop - Default" → { title: "Laptop", variant: null }; "Polo - Medium" → { title: "Polo", variant: "Medium" } */
@@ -99,25 +100,27 @@ function KitContents({ name, items }) {
          </div>
 
          {items?.length ? (
-            <ul className='max-h-64 divide-y divide-neutral-100 overflow-y-auto px-2 py-1.5'>
-               {items.map((item) => {
-                  const variantName = item.variant?.variant_name;
-                  const showVariant = variantName && variantName !== "Default";
-                  return (
-                     <li key={item.id} className='flex items-center gap-3 px-2 py-2.5'>
-                        <span className='flex h-7 min-w-9 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white px-1.5 text-xs font-semibold text-foreground tabular-nums lg:text-sm'>
-                           {item.quantity}×
-                        </span>
-                        <div className='min-w-0'>
-                           <p className='truncate text-sm font-medium text-foreground lg:text-base'>
-                              {item.variant?.inventory?.name || "Unknown item"}
-                           </p>
-                           {showVariant && <p className='truncate text-xs text-neutral-500 lg:text-sm'>{variantName}</p>}
-                        </div>
-                     </li>
-                  );
-               })}
-            </ul>
+            <ScrollArea className='max-h-64'>
+               <ul className='divide-y divide-neutral-100 px-2 py-1.5'>
+                  {items.map((item) => {
+                     const variantName = item.variant?.variant_name;
+                     const showVariant = variantName && variantName !== "Default";
+                     return (
+                        <li key={item.id} className='flex items-center gap-3 px-2 py-2.5'>
+                           <span className='flex h-7 min-w-9 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white px-1.5 text-xs font-semibold text-foreground tabular-nums lg:text-sm'>
+                              {item.quantity}×
+                           </span>
+                           <div className='min-w-0'>
+                              <p className='truncate text-sm font-medium text-foreground lg:text-base'>
+                                 {item.variant?.inventory?.name || "Unknown item"}
+                              </p>
+                              {showVariant && <p className='truncate text-xs text-neutral-500 lg:text-sm'>{variantName}</p>}
+                           </div>
+                        </li>
+                     );
+                  })}
+               </ul>
+            </ScrollArea>
          ) : (
             <p className='px-4 py-6 text-center text-sm text-neutral-500'>No items listed for this kit.</p>
          )}

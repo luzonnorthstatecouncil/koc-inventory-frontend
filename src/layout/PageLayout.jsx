@@ -21,7 +21,8 @@ export default function PageLayout({ children, pageTitle, pageDescription, route
    const isSales = location.pathname?.includes("/sales");
 
    return (
-      <SidebarProvider>
+      // Sales needs the width for the till, so the sidebar shrinks to an icon rail there
+      <SidebarProvider open={!isSales} style={{ "--sidebar-width-icon": "4.25rem" }}>
          {!user?.role ? <AppSidebarSkeleton /> : <AppSidebar user={user} />}
 
          <BaseLayout

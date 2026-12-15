@@ -549,7 +549,7 @@ const DataTable = ({
                <div className='table-progress-bar h-full w-2/5 rounded-full bg-emphasis' />
             </div>
          )}
-         <div className={cn("overflow-x-auto overflow-y-hidden w-full border rounded-lg", tableWrapperClassName)}>
+         <div className={cn("overflow-hidden w-full border rounded-lg", tableWrapperClassName)}>
             <Table className={cn(tableClassName, "w-full")} aria-busy={isQueryLoading || undefined} {...props}>
                {caption && <TableCaption>{caption}</TableCaption>}
 
